@@ -1,0 +1,247 @@
+/* Core Styling Variables & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #041e16 0%, #0b3c2c 50%, #16654b 100%);
+    padding: 20px;
+}
+
+/* Glassmorphism Player Container */
+.player {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(11, 41, 32, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    color: #f8fafc;
+}
+
+.player-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #d4af37;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+/* Dynamic Rotating Disc Design Configuration */
+.artwork-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.artwork-disc {
+    width: 150px;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #d4af37;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s ease;
+}
+
+.playing .artwork-disc {
+    animation: rotateDisc 15s linear infinite;
+}
+
+@keyframes rotateDisc {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Track Metadata Display */
+.naat-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.naat-info h3 {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.naat-info p {
+    color: #a7f3d0;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+/* Base Custom Sliders Properties Override */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Chrome/Safari Slider Thumb Custom Design */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+/* Progress Slider Layout */
+.progress-container {
+    margin-bottom: 25px;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #a7f3d0;
+    opacity: 0.8;
+}
+
+/* Control Row Elements */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.controls button {
+    border: none;
+    background: transparent;
+    color: #a7f3d0;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls button:hover {
+    color: #d4af37;
+    transform: scale(1.15);
+}
+
+.controls button.play-main {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #d4af37 0%, #aa841c 100%);
+    color: #041e16;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.controls button.play-main:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+}
+
+/* Professional Dynamic Volume Bar Box Layout */
+.volume-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 18px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vol-icon {
+    font-size: 0.9rem;
+    color: #a7f3d0;
+    width: 20px;
+}
+
+/* Playlist Menu Container Layout */
+.playlist-section h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #d4af37;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+#playlist {
+    list-style: none;
+    max-height: 160px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Custom Scrollbar configuration */
+#playlist::-webkit-scrollbar {
+    width: 4px;
+}
+
+#playlist::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+#playlist li {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#playlist li:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.2);
+    padding-left: 20px;
+}
+
+#playlist li.active {
+    background: rgba(212, 175, 55, 0.15) !important;
+    border-color: #d4af37;
+    color: #ffffff;
+    font-weight: 500;
+}
